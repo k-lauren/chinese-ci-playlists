@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — Chinese CI Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>:root { --serif: 'Noto Serif SC', 'EB Garamond', Georgia, serif; }</style>
+</head>
+<body>
+  <header class="site">
+    <div class="brand"><span class="jp">中文</span>CI Library</div>
+    <nav class="site">
+      <a href="index.html">Library</a>
+      <a href="about.html" class="active">About</a>
+    </nav>
+  </header>
+
+  <article class="prose">
+    <h1>About</h1>
+    <span class="jp">关于自学中文</span>
+
+    <p>
+      This library is a project for an <strong>independent study in Language Autopedagogy</strong> — the
+      practice of teaching oneself a language by deliberately curating the input one consumes. The target
+      language is <strong>Mandarin Chinese</strong>, and the medium is <strong>Comprehensible Input
+      (CI)</strong>: content delivered just slightly above the learner's current level, in a way that
+      is understandable from context and prior knowledge — without translation.
+    </p>
+
+    <p>
+      This is the second site in a pair (the first is the
+      <a href="https://k-lauren.github.io/japanese-ci-playlists/" target="_blank" rel="noopener">Japanese CI library</a>),
+      using the same pipeline. Mandarin warrants two adjustments: <strong>(1) HSK</strong> (Hanyu Shuiping
+      Kaoshi) replaces JLPT as the level-marker most creators reference, and <strong>(2) a fourth
+      "Native" tier</strong> has been added — Chinese-language content made for native speakers, not
+      learners. For advanced and post-advanced learners, native content is the most important kind of
+      input there is, and it shouldn't have to compete with pedagogical content for slots in an
+      "Advanced" bucket.
+    </p>
+
+    <h2>Selection methodology</h2>
+
+    <p>
+      Selection was a four-stage process. Source code and raw data are
+      <a href="https://github.com/k-lauren/chinese-ci-playlists" target="_blank" rel="noopener">on GitHub</a>.
+    </p>
+
+    <p><strong>1. Channel-anchored seed list.</strong> Rather than a broad keyword search, I started
+    with a curated list of established channels. Learner-facing: Mandarin Click, Acquire Mandarin,
+    Slow &amp; Clear Chinese, Lazy Chinese (Comprehensible Input), TeaTime Chinese, Mandarin Corner,
+    Chinese Daily Podcast, Taiwanese Mandarin With Miss Lin, Speak Chinese Naturally, ShuoshuoChinese
+    说说中文, Chinese with Jessie, Story Learning Chinese with Annie. Native: 小Lin说, 老高與小茉,
+    半佛仙人, 阿斗归来了, 罗翔说刑法, 木鱼水心.</p>
+
+    <p>
+      <em>Note on Lazy Chinese.</em> This channel publishes stories at all three learner levels;
+      videos are sorted into the right bucket using title-based reclassification rather than a
+      single channel default.
+    </p>
+
+    <p><strong>2. Full upload pull.</strong> Using the YouTube Data API, I pulled every public video
+    from each channel (~6,800 candidates after deduplication). Shorts (under 60 seconds) were
+    filtered out.</p>
+
+    <p><strong>3. Two-pass level classification.</strong> Each video was assigned to one of four
+    buckets — beginner, intermediate, advanced, or native — using:</p>
+    <ul>
+      <li><em>Native channels</em> are exempt from reclassification — every video on those channels
+      is in the Native bucket regardless of title.</li>
+      <li><em>Title-based override</em> for learner channels. HSK markers (HSK1–2 → beginner; HSK3–4
+      → intermediate; HSK5–6 → advanced) and Chinese keywords (初级, 中级, 高级, 入门, 进阶)
+      take precedence.</li>
+      <li><em>Channel-default fallback</em> when no title signal exists.</li>
+    </ul>
+
+    <p><strong>4. Ranking and per-channel cap.</strong> Within each bucket, videos are sorted by view
+    count and capped at <strong>35 videos per channel</strong>. The top 100 then make the cut. Total:
+    400 videos across 4 buckets, split into eight YouTube playlists of 50.</p>
+
+    <h2>The playlists</h2>
+    <div class="playlist-list" id="playlist-list"></div>
+
+    <h2>Tags</h2>
+    <ul>
+      <li><strong>HSK</strong> — extracted from titles where the creator labeled it. Most native
+      videos have no HSK tag (the level concept doesn't apply).</li>
+      <li><strong>Format</strong> — heuristic from title keywords: lesson, podcast, vlog,
+      conversation, interview, story-reading, grammar/vocab lesson, culture, news, history,
+      film-review.</li>
+      <li><strong>Length</strong> — short (&lt;5 min), medium (5–15), long (15–30), very long
+      (30+). Native content tends to be longer (lectures, video essays, mystery deep-dives).</li>
+      <li><strong>EN subs</strong> — videos that explicitly advertise English subtitles.</li>
+    </ul>
+
+    <h2>Caveats specific to Mandarin</h2>
+    <ul>
+      <li><strong>Simplified vs. Traditional, Mainland vs. Taiwan vs. Cantonese.</strong> The seed
+      list mixes mainland and Taiwanese creators — accents and vocabulary differ. Miss Lin is
+      Taiwanese; most others use Mainland-style Mandarin. The site does not yet tag this; you'll
+      hear it.</li>
+      <li><strong>The Native bucket is dominated by three channels.</strong> 老高與小茉, 小Lin说,
+      and 阿斗归来了 fill almost all 100 slots, because their per-video view counts dwarf the other
+      native channels. Honest "most watched," but not balanced. Filter by channel to explore the
+      others.</li>
+      <li><strong>Native content is not pedagogically curated.</strong> Topics span finance, law,
+      film criticism, mysteries, and current events — useful for advanced learners as authentic
+      input, but no concession is made to your vocabulary level.</li>
+    </ul>
+
+    <h2>What this is not</h2>
+    <p>
+      This is a <em>view-rank</em> of CI content from <em>specific established channels</em>, plus a
+      view-rank of native content from a small set of popular Mandarin YouTubers. It is not
+      comprehensive, not quality-ranked, and not a curriculum. View counts reward virality, not
+      necessarily learning value — but they do correlate well with watchability, which matters for
+      input volume.
+    </p>
+
+    <h2>Tools</h2>
+    <p>
+      Built with the YouTube Data API v3, Python for ranking, vanilla HTML/CSS/JS for the site, and
+      YouTube's internal playlist API for bulk playlist creation. Hosted on GitHub Pages. No
+      analytics, no tracking.
+    </p>
+
+    <h2>Acknowledgments</h2>
+    <p>
+      Thanks to the creators of every channel above. For the learner channels especially, subscribing
+      directly is the right way to support the work.
+    </p>
+
+    <p style="margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 13px;">
+      <a href="index.html">← Back to library</a>
+    </p>
+  </article>
+
+  <script src="data.js"></script>
+  <script>
+    const labels = {
+      beginner_pt1: 'Beginner — Pt 1 (videos 1–50)',
+      beginner_pt2: 'Beginner — Pt 2 (videos 51–100)',
+      intermediate_pt1: 'Intermediate — Pt 1 (videos 1–50)',
+      intermediate_pt2: 'Intermediate — Pt 2 (videos 51–100)',
+      advanced_pt1: 'Advanced — Pt 1 (videos 1–50)',
+      advanced_pt2: 'Advanced — Pt 2 (videos 51–100)',
+      native_pt1: 'Native — Pt 1 (videos 1–50)',
+      native_pt2: 'Native — Pt 2 (videos 51–100)',
+    };
+    const list = document.getElementById('playlist-list');
+    list.innerHTML = Object.keys(labels).map(k =>
+      `<a href="https://www.youtube.com/playlist?list=${SITE_DATA.playlists[k]}" target="_blank" rel="noopener">${labels[k]}<span class="arrow">↗</span></a>`
+    ).join('');
+  </script>
+</body>
+</html>
