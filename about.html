@@ -151,9 +151,11 @@
       native_pt2: 'Native — Pt 2 (videos 51–100)',
     };
     const list = document.getElementById('playlist-list');
-    list.innerHTML = Object.keys(labels).map(k =>
-      `<a href="https://www.youtube.com/playlist?list=${SITE_DATA.playlists[k]}" target="_blank" rel="noopener">${labels[k]}<span class="arrow">↗</span></a>`
-    ).join('');
+    list.innerHTML = Object.keys(labels).map(k => {
+      const id = SITE_DATA.playlists[k];
+      if (id) return `<a href="https://www.youtube.com/playlist?list=${id}" target="_blank" rel="noopener">${labels[k]}<span class="arrow">↗</span></a>`;
+      return `<a style="opacity:.5;cursor:default" onclick="return false">${labels[k]}<span class="arrow">(pending)</span></a>`;
+    }).join('');
   </script>
 </body>
 </html>

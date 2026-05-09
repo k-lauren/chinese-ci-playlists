@@ -115,10 +115,10 @@ function renderPlaylistLinks() {
   const b = STATE.bucket;
   const p1 = D.playlists[`${b}_pt1`];
   const p2 = D.playlists[`${b}_pt2`];
-  $('#playlist-links').innerHTML = `
-    <a href="https://www.youtube.com/playlist?list=${p1}" target="_blank" rel="noopener">Pt 1 ↗</a>
-    <a href="https://www.youtube.com/playlist?list=${p2}" target="_blank" rel="noopener">Pt 2 ↗</a>
-  `;
+  const link = (id, label) => id
+    ? `<a href="https://www.youtube.com/playlist?list=${id}" target="_blank" rel="noopener">${label} ↗</a>`
+    : `<span style="opacity:.5">${label} (pending)</span>`;
+  $('#playlist-links').innerHTML = `${link(p1, 'Pt 1')} ${link(p2, 'Pt 2')}`;
 }
 
 function setBucket(b) {
